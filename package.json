@@ -1,0 +1,16 @@
+{
+  "name": "ecerrands-voice-dispatcher",
+  "version": "1.0.0",
+  "description": "EcErrands Voice Dispatcher — a festive Nairobi parcel courier agent for Fly.io Hack-mas 2026",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "demo": "DEMO_MODE=1 DEMO_DELIVERY_SECONDS=45 node server.js"
+  }
+}
