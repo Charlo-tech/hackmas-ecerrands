@@ -2,6 +2,8 @@
 
 A personal voice agent for **EcErrands**, a Nairobi parcel courier that works like Uber. You hold a microphone (or type), say where the parcel starts and ends, hear a fare in Kenyan shillings, confirm, and watch a reindeer rider follow the route. Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas/).
 
+Source: [github.com/Charlo-tech/hackmas-ecerrands](https://github.com/Charlo-tech/hackmas-ecerrands)
+
 The app is meant to run on a **Fly.io Sprite**. Partner API keys never land on the Sprite. Deepgram, Box, and Pinecone are called through Sprites connectors. With no connectors at all, demo mode still books a parcel end to end.
 
 ## What it does
@@ -135,12 +137,13 @@ Install flyctl v0.5.34 or later and log in. Then:
 
 ```bash
 export FLY_ORG=my-org
-export REPO_URL=https://origin.cursor.com/git/<owner>/<repo>.git
 export DEEPGRAM_CONNECTION_ID=conn_...
 export BOX_CONNECTION_ID=conn_...
 export PINECONE_CONNECTION_ID=conn_...
 bash scripts/deploy-to-sprite.sh
 ```
+
+`REPO_URL` defaults to `https://github.com/Charlo-tech/hackmas-ecerrands.git`. Export it to deploy from a fork.
 
 The script:
 
@@ -160,7 +163,7 @@ The public URL looks like `https://ecerrands-ORGCODE.sprites.app/`. Until you ma
 Manual equivalent, from a shell inside the Sprite (`fly sprites console -o my-org -s ecerrands`):
 
 ```bash
-git clone "$REPO_URL" /home/sprite/ecerrands
+git clone https://github.com/Charlo-tech/hackmas-ecerrands.git /home/sprite/ecerrands
 cd /home/sprite/ecerrands
 npm install
 # create .env with connection ids only

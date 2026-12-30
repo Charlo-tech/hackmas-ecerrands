@@ -4,15 +4,16 @@
 #
 # Required:
 #   FLY_ORG     Sprites 2 organization slug
-#   REPO_URL    public git URL of this project
 # Optional:
+#   REPO_URL    public git URL of this project
+#               default: https://github.com/Charlo-tech/hackmas-ecerrands.git
 #   SPRITE_NAME default: ecerrands
 #   Connection ids and other env vars may be exported before running.
 set -euo pipefail
 
 ORG="${FLY_ORG:?Set FLY_ORG to your Sprites 2 organization slug}"
 SPRITE="${SPRITE_NAME:-ecerrands}"
-REPO_URL="${REPO_URL:?Set REPO_URL to the public git clone URL}"
+REPO_URL="${REPO_URL:-https://github.com/Charlo-tech/hackmas-ecerrands.git}"
 APP_DIR="/home/sprite/ecerrands"
 
 need() {
