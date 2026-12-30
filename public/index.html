@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcErrands Voice Dispatcher · Hack-mas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23d0122d'/><text x='16' y='22' text-anchor='middle' font-size='16'>E</text></svg>">
+  <link rel="stylesheet" href="/vendor/leaflet.css">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="lights" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">Nairobi parcel courier · Fly.io Hack-mas 2026</p>
+    <h1>EcErrands Voice Dispatcher</h1>
+    <p class="tagline">Hold the giant mic, shout a Nairobi run, and a reindeer in last year’s sweater will quote you in shillings.</p>
+    <div class="hero-actions">
+      <button id="mute" class="chip" type="button">Jingle: on</button>
+      <span id="mode-pill" class="chip live">Demo sleigh</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel dispatch">
+      <h2>Push to talk</h2>
+      <button id="mic" class="mic" type="button" aria-pressed="false">
+        <span class="mic-icon">MIC</span>
+        <span id="mic-label">Hold to talk</span>
+      </button>
+      <p class="hint">Or type it, judge-style:</p>
+      <form id="talk-form">
+        <label class="sr" for="utterance">Order or question</label>
+        <textarea id="utterance" rows="3" placeholder="Send a parcel from Westlands to Kilimani, pick up at 3pm, it's a small box, deliver to Wanjiku 0712345678"></textarea>
+        <button class="go" type="submit">Dispatch</button>
+      </form>
+      <div class="samples">
+        <button type="button" data-sample="Send a parcel to Kilimani, small box">Missing pickup</button>
+        <button type="button" data-sample="Send a parcel from Westlands to Kilimani, pick up at 3pm, it's a small box, deliver to Wanjiku 0712345678">Full order</button>
+        <button type="button" data-sample="yes">Yes, book it</button>
+        <button type="button" data-sample="Where's my parcel?">Where's my parcel?</button>
+        <button type="button" data-sample="Book the same as last time">Same as last time</button>
+        <button type="button" data-sample="Send another to Wanjiku">Another to Wanjiku</button>
+      </div>
+      <div id="transcript" class="bubble you" hidden></div>
+      <div id="speech" class="bubble agent">Karibu! Tell me pickup, drop-off, and parcel size.</div>
+      <div id="quote" class="quote" hidden></div>
+      <div id="booking" class="booking" hidden></div>
+    </section>
+
+    <section class="panel map-panel">
+      <h2>Live sleigh map</h2>
+      <div id="map" role="img" aria-label="Nairobi delivery map"></div>
+      <p id="map-caption" class="hint">OpenStreetMap tiles. The rider marker is a reindeer, because of course it is.</p>
+    </section>
+
+    <aside class="panel side">
+      <h2>Connectors</h2>
+      <ul id="connectors" class="connectors"></ul>
+      <h2>Recent orders</h2>
+      <ul id="orders" class="orders"></ul>
+      <h2>Riders on duty</h2>
+      <ul id="riders" class="riders"></ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Keys stay in Sprites connectors. This Sprite only knows connection ids. Ugly sweater, honest fare.</p>
+  </footer>
+
+  <script src="/vendor/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
