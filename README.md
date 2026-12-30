@@ -2,9 +2,6 @@
 
 A personal voice agent for **EcErrands**, a Nairobi parcel courier that works like Uber. You hold a microphone (or type), say where the parcel starts and ends, hear a fare in Kenyan shillings, confirm, and watch a reindeer rider follow the route. Built for [Fly.io Hack-mas 2026](https://fly.io/hackmas/).
 
-Source: [github.com/Charlo-tech/hackmas-ecerrands](https://github.com/Charlo-tech/hackmas-ecerrands)
-
-The app is meant to run on a **Fly.io Sprite**. Partner API keys never land on the Sprite. Deepgram, Box, and Pinecone are called through Sprites connectors. With no connectors at all, demo mode still books a parcel end to end.
 
 ## What it does
 
